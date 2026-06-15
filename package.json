@@ -1,0 +1,25 @@
+{
+  "name": "fcrm-project",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev:admin": "cd Frontend && npm run dev",
+    "dev:client": "cd Client_Portal && npm run dev",
+    "build:admin": "cd Frontend && npm run build",
+    "build:client": "cd Client_Portal && npm run build",
+    "build:all": "npm run build:admin && npm run build:client",
+    "install:admin": "cd Frontend && npm install",
+    "install:client": "cd Client_Portal && npm install --legacy-peer-deps",
+    "install:all": "npm run install:admin && npm run install:client"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.7",
+    "react-bootstrap": "^2.10.10",
+    "react-grid-layout": "^1.5.2"
+  },
+  "devDependencies": {
+    "ts-loader": "^9.5.2",
+    "typescript": "^5.9.2",
+    "webpack-cli": "^6.0.1"
+  }
+}

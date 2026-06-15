@@ -1,0 +1,80 @@
+version: '3.8'
+
+services:
+  # Redis with password authentication
+  redis:
+    image: redis:7-alpine
+    container_name: fcrm-redis
+    ports:
+      - "6379:6379"
+    environment:
+      - REDIS_PASSWORD=mypassword123
+    command: >
+      redis-server 
+      --requirepass mypassword123
+      --appendonly yes
+      --appendfsync everysec
+    volumes:
+      - redis_data:/data
+    networks:
+      - fcrm_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "mypassword123", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # MariaDB with Aria storage engine
+  mariadb:
+    image: jc21/mariadb-aria:latest
+    container_name: fcrm-mariadb
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=rootpassword123
+      - MYSQL_DATABASE=fcrm_db
+      - MYSQL_USER=fcrm_user
+      - MYSQL_PASSWORD=fcrm_password123
+    volumes:
+      - mariadb_data:/var/lib/mysql
+      - ./mariadb-init:/docker-entrypoint-initdb.d
+    networks:
+      - fcrm_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-prootpassword123"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    command: >
+      --default-storage-engine=Aria
+      --aria-log-file-size=64M
+      --aria-pagecache-buffer-size=128M
+      --innodb-buffer-pool-size=256M
+      --max-connections=200
+
+  # PHPMyAdmin for database management (optional)
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: fcrm-phpmyadmin
+    ports:
+      - "8088:80"
+    environment:
+      - PMA_HOST=mariadb
+      - PMA_PORT=3306
+      - PMA_USER=fcrm_user
+      - PMA_PASSWORD=fcrm_password123
+    networks:
+      - fcrm_network
+    restart: unless-stopped
+    depends_on:
+      - mariadb
+
+volumes:
+  redis_data:
+  mariadb_data:
+
+networks:
+  fcrm_network:
+    driver: bridge

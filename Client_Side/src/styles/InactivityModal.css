@@ -1,0 +1,148 @@
+.inactivity-modal {
+  z-index: 9999 !important;
+}
+
+.inactivity-modal .modal-backdrop {
+  z-index: 9998 !important;
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+@keyframes slideDown {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.inactivity-modal .modal-dialog {
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+.countdown-pulse {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.countdown-critical {
+  animation: pulse 0.5s ease-in-out infinite;
+  color: #dc3545 !important;
+}
+
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.warning-icon-shake {
+  animation: shake 0.5s ease-in-out;
+}
+
+.progress-warning {
+  background-color: #ffc107;
+}
+
+.progress-danger {
+  background-color: #dc3545;
+}
+
+.progress-critical {
+  animation: pulse 0.5s ease-in-out infinite;
+}
+
+.inactivity-modal .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+  transition: all 0.2s ease;
+}
+
+.inactivity-modal .btn-outline-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(108, 117, 125, 0.2);
+  transition: all 0.2s ease;
+}
+
+@keyframes clockTick {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+.clock-icon {
+  animation: clockTick 1s ease-in-out infinite;
+}
+
+@media (max-width: 576px) {
+  .inactivity-modal .modal-dialog {
+    margin: 10px;
+  }
+  
+  .inactivity-modal .display-3 {
+    font-size: 3rem !important;
+  }
+}
+
+@media (prefers-contrast: high) {
+  .inactivity-modal .modal-content {
+    border: 3px solid #000;
+  }
+  
+  .inactivity-modal .progress {
+    border: 2px solid #000;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inactivity-modal .modal-dialog {
+    animation: none;
+  }
+  
+  .countdown-pulse,
+  .countdown-critical,
+  .warning-icon-shake,
+  .clock-icon {
+    animation: none !important;
+  }
+}
+
+.inactivity-modal .btn:focus {
+  outline: 3px solid #0d6efd;
+  outline-offset: 2px;
+}
+
+.inactivity-modal .alert-info {
+  background-color: #cfe2ff;
+  border-color: #b6d4fe;
+  color: #084298;
+}
+
+.inactivity-modal .modal-header {
+  background: linear-gradient(135deg, #ffc107 0%, #ff9800 100%);
+  border-bottom: none;
+}
+
+.inactivity-modal * {
+  transition: all 0.2s ease;
+}
+

@@ -1,0 +1,31 @@
+# Local production-like test: nginx + runtime env-config.js (same as server).
+# Uses variables from a `.env` file in this folder (Compose loads it for ${...} substitution).
+#
+#   npm run docker:local
+# Then: http://localhost:8090  and  http://localhost:8090/env-config.js
+#
+#   npm run docker:verify
+
+services:
+  client-portal-local:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        REACT_APP_REGION: ${REACT_APP_REGION:-sm}
+        REACT_APP_API_URL: ${REACT_APP_API_URL:-}
+        REACT_APP_ENVIRONMENT: ${REACT_APP_ENVIRONMENT:-production}
+        REACT_APP_SHUFTIPRO_CLIENT_ID: ${REACT_APP_SHUFTIPRO_CLIENT_ID:-}
+        REACT_APP_SHUFTIPRO_SECRET_KEY: ${REACT_APP_SHUFTIPRO_SECRET_KEY:-}
+        REACT_APP_SHUFTIPRO_BASE_URL: ${REACT_APP_SHUFTIPRO_BASE_URL:-}
+        REACT_APP_SHUFTIPRO_CALLBACK_URL: ${REACT_APP_SHUFTIPRO_CALLBACK_URL:-}
+    ports:
+      - "${DOCKER_LOCAL_PORT:-8090}:80"
+    environment:
+      REACT_APP_REGION: ${REACT_APP_REGION:-sm}
+      REACT_APP_API_URL: ${REACT_APP_API_URL:-}
+      REACT_APP_ENVIRONMENT: ${REACT_APP_ENVIRONMENT:-production}
+      REACT_APP_SHUFTIPRO_CLIENT_ID: ${REACT_APP_SHUFTIPRO_CLIENT_ID:-}
+      REACT_APP_SHUFTIPRO_SECRET_KEY: ${REACT_APP_SHUFTIPRO_SECRET_KEY:-}
+      REACT_APP_SHUFTIPRO_BASE_URL: ${REACT_APP_SHUFTIPRO_BASE_URL:-}
+      REACT_APP_SHUFTIPRO_CALLBACK_URL: ${REACT_APP_SHUFTIPRO_CALLBACK_URL:-}

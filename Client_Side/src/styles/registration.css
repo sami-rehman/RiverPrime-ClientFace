@@ -1,0 +1,142 @@
+.step-indicator {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 20px;
+  position: relative;
+}
+
+.step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 15px;
+  left: 50px;
+  width: 40px;
+  height: 2px;
+  background-color: #ddd;
+}
+
+.step.active:not(:last-child)::after {
+  background-color: #007bff;
+}
+
+.step-number {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #ddd;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.step.active .step-number {
+  background-color: #007bff;
+}
+
+.step-title {
+  font-size: 12px;
+  color: #666;
+  text-align: center;
+}
+
+.step.active .step-title {
+  color: #007bff;
+  font-weight: bold;
+}
+
+.agreements-section {
+  background-color: #f8f9fa;
+  padding: 20px;
+  border-radius: 5px;
+  border: 1px solid #e9ecef;
+}
+
+.agreements-section .checkbox {
+  margin-bottom: 15px;
+}
+
+.agreements-section .checkbox:last-child {
+  margin-bottom: 0;
+}
+
+.agreements-section label {
+  font-weight: normal;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.agreements-section a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.agreements-section a:hover {
+  text-decoration: underline;
+}
+
+.form-checkbox {
+  margin-right: 8px;
+}
+
+.is-invalid {
+  border-color: #dc3545;
+}
+
+.invalid-feedback {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: #dc3545;
+}
+
+.registration-container {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  padding: 40px 0;
+}
+
+.registration-form {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+}
+
+.form-section-title {
+  color: #333;
+  margin-bottom: 30px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #007bff;
+}
+
+.btn-group .btn {
+  margin-left: 10px;
+}
+
+.text-danger {
+  color: #dc3545 !important;
+}
+
+.alert-danger {
+  color: #721c24;
+  background-color: #f8d7da;
+  border-color: #f5c6cb;
+  padding: 0.75rem 1.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+}
+

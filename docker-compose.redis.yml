@@ -1,0 +1,58 @@
+version: '3.8'
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: fcrm-redis
+    ports:
+      - "6379:6379"
+    environment:
+      - REDIS_PASSWORD=mypassword123
+    command: >
+      redis-server 
+      --requirepass mypassword123
+      --appendonly yes
+      --appendfsync everysec
+    volumes:
+      - redis_data:/data
+    networks:
+      - redis_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "mypassword123", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # Redis with ACL (Access Control List) for username/password authentication
+  redis-acl:
+    image: redis:7-alpine
+    container_name: fcrm-redis-acl
+    ports:
+      - "6380:6379"
+    environment:
+      - REDIS_PASSWORD=mypassword123
+      - REDIS_USERNAME=redis_user
+    command: >
+      redis-server
+      --requirepass mypassword123
+      --appendonly yes
+      --appendfsync everysec
+    volumes:
+      - redis_acl_data:/data
+    networks:
+      - redis_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "mypassword123", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+volumes:
+  redis_data:
+  redis_acl_data:
+
+networks:
+  redis_network:
+    driver: bridge

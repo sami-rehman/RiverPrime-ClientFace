@@ -1,0 +1,52 @@
+node_modules
+
+# Settings files
+settings.json
+crm_settings.json
+**/settings.json
+**/crm_settings.json
+Backend/settings.json
+
+# Environment files
+.env
+.env.local
+.env.development
+.env.production
+
+# PostgreSQL dumps and backups
+*.sql
+*.dump
+*.backup
+
+# Legacy SQLite files (remove if not needed)
+*.db
+*.sqlite*
+instance/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# VS Code
+.vscode/
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Uploaded files - prevent sensitive documents from being committed
+Backend/app/uploads/
+Backend/crmenv/
+
+# Build output directories
+dist/
+**/dist/
+Frontend/dist/
+Client_Portal/dist/
+Member_Area/dist/
+letsencrypt/
+
